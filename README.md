@@ -16,10 +16,25 @@ npm run dev
 ```sh
 python -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
+正式部署时，配置静态托管把 `/posts` 等无扩展名的路由映射到对应的 `.html` 文件，并为未知路径返回 `404.html`。Nginx 可在 `server` 配置中添加以下规则；将 `root` 改为实际 `out/` 目录：
 
 Python 简易服务器按文件路径服务，不会把无扩展名路由映射到 HTML；可通过 `http://127.0.0.1:4173/posts/hello-world.html` 等带扩展名地址预览内容。
+```nginx
+server {
+    listen 80;
+    server_name blog.example.com;
+    root /srv/blog/out;
+    index index.html;
 
-正式部署时，配置静态托管把 `/posts` 等无扩展名的路由映射到对应的 `.html` 文件，并为未知路径返回 `404.html`。
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+}
+```
+
+`$uri.html` 使 `/posts/hello-world` 命中 `posts/hello-world.html`；`error_page` 将未知路径交给静态 404 页面。
 
 ## 内容文件
 
