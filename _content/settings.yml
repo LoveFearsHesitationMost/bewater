@@ -1,9 +1,10 @@
-blogName: { value: 博客模板, varient1: [], varient2: [] } # varient1 对应深蓝，varient2 对应薄荷色；字符串下标从 0 开始。
+# 需要重启开发服务器才能生效（Ctrl + C 再重新 npm run dev）
+blogName: { value: "BeWater.", varient1: [2, 7], varient2: [0] } # varient1 对应深蓝，varient2 对应薄荷色；字符串下标从 0 开始。
 copyrightHolder: "Me"
 lang: zh-CN
 seo:
   siteUrl: "" # 填写站点 origin，生成 canonical、og:url 和本站绝对配图地址。
-  icon: /assets/site/icon.svg # 请使用 deep blue、volt green 主题的 SVG 图标。
+  icon: /assets/site/icon.svg
   homeOgImage: /assets/site/home.png # 网站首页 Open Graph 壁纸。
   meta: { description: 一个用 Markdown 写作的静态博客。, keywords: [博客, Markdown], author: "" }
 sections:
@@ -12,8 +13,8 @@ sections:
   archive: { label: 归档, description: 按时间浏览文章。 }
   gallery: { label: 相册, description: 浏览相册。 }
 homepage:
-  avatar: /assets/home/avatar.svg # 可换成 Dicebear 导出的本地 SVG。
-  gridImages: [/assets/home/1.png, /assets/home/2.jpg, /assets/home/3.jpg] # 壁纸放在 public/assets/home/。
+  avatar: /assets/home/avatar.svg
+  gridImages: [/assets/home/1.png, /assets/home/2.jpg, /assets/home/3.jpg]
   quote: { mode: static, text: "" }
   whoami: []
 pages: # 每项 slug 对应 _content/pages/<slug>.md，并生成 /pages/<slug>。
