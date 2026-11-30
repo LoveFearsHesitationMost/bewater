@@ -11,18 +11,17 @@ npm ci
 npm run dev
 ```
 
-打开 <http://localhost:3000>。执行 `npm run build` 后，将 `out/` 部署到支持 HTML 静态导出的托管服务。预览构建文件可运行：
+打开 <http://localhost:3000>。执行 `npm run build` 后，将 `out/` 部署到支持 HTML 静态导出的托管服务。
 
-```sh
-python -m http.server 4173 --bind 127.0.0.1 --directory out
-```
-正式部署时，配置静态托管把 `/posts` 等无扩展名的路由映射到对应的 `.html` 文件，并为未知路径返回 `404.html`。Nginx 可在 `server` 配置中添加以下规则；将 `root` 改为实际 `out/` 目录：
+正式部署时，配置静态托管把 `/posts` 等无扩展名的路由映射到对应的 `.html` 文件，并为未知路径返回 `404.html`。
 
-Python 简易服务器按文件路径服务，不会把无扩展名路由映射到 HTML；可通过 `http://127.0.0.1:4173/posts/hello-world.html` 等带扩展名地址预览内容。
+### Nginx 伪静态规则
+
 ```nginx
 server {
     listen 80;
     server_name blog.example.com;
+    # 改为实际 out/ 目录
     root /srv/blog/out;
     index index.html;
 
@@ -33,8 +32,6 @@ server {
     error_page 404 /404.html;
 }
 ```
-
-`$uri.html` 使 `/posts/hello-world` 命中 `posts/hello-world.html`；`error_page` 将未知路径交给静态 404 页面。
 
 ## 内容文件
 
@@ -67,6 +64,6 @@ slug 仅用小写 ASCII 字母、数字和连字符。可以直接编写 Markdow
 
 ## 可选字体
 
-因版权原因，仓库不提供这个字体，如果需要更好效果，请手动下载方正兰亭特黑长字体，子集化后放进去。
+本主题的中文标题使用 `方正兰亭特黑长` 字体来获得最佳效果。
 
-确认许可允许网页嵌入后，将子集 WOFF2 文件及引用它们的 CSS 放到 `public/fonts/fzlan/`，CSS 使用字体族 `FZLanTingHei-HN-GBK`，并命名为 `result.css`。布局会加载 `/fonts/fzlan/result.css`。该目录已被 Git 忽略，字体需本机提供；没有字体文件时会回退到 MiSans。
+因版权原因，仓库不提供这个字体。如果需要更好效果，请手动下载字体，确认许可允许网页嵌入后，把 .ttf/.otf 字体上传到[字体子集化工具](https://chinese-font.netlify.app/zh-cn/online-split/)，将生成的子集 WOFF2 文件及引用它们的 CSS 放到 `public/fonts/fzlan/`，确保 `result.css` 在 `fzlan/` 这一级下。该目录已被 Git 忽略，字体需本机提供；没有字体文件时会回退到 MiSans。
