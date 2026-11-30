@@ -15,8 +15,8 @@ sections:
 homepage:
   avatar: /assets/home/avatar.svg
   gridImages: [/assets/home/1.png, /assets/home/2.jpg, /assets/home/3.jpg]
-  quote: { mode: static, text: "" }
-  whoami: []
+  quote: { mode: hitokoto, text: "" }
+  whoami: ["填写", "你自己", "的标签"]
 pages: # 每项 slug 对应 _content/pages/<slug>.md，并生成 /pages/<slug>。
   - { slug: about, label: 关于我 }
   - { slug: links, label: 友链 }
