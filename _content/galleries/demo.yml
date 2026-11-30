@@ -1,0 +1,7 @@
+order: 1
+name: 示例相册
+description: 本地壁纸示例；作者与许可见友链页的示例素材署名。
+images:
+  - /assets/gallery/demo/jebeld17_6027284922.png
+  - /assets/home/2.jpg
+  - /assets/home/3.jpg

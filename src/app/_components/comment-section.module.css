@@ -1,0 +1,28 @@
+.section {
+  max-width: 42rem;
+  margin-inline: auto;
+  margin-top: 4.5rem;
+}
+
+.waline {
+  margin-top: 1.75rem;
+
+  /*
+   * Map Waline's theme variables onto the site's design tokens: the palette is
+   * driven by --color-* which already flips inside .dark, so the widget follows
+   * the theme switch without a second dark-mode stylesheet.
+   */
+  --waline-font-size: 0.9375rem;
+  --waline-theme-color: var(--color-mint);
+  --waline-active-color: var(--color-mint);
+  --waline-color: var(--color-text-primary);
+  --waline-bg-color: var(--color-surface);
+  --waline-bg-color-light: var(--color-image-frame);
+  --waline-bg-color-hover: var(--color-image-frame);
+  --waline-border-color: var(--color-image-frame);
+  --waline-info-bg-color: var(--color-image-frame);
+  --waline-info-color: var(--color-text-secondary);
+  --waline-bq-color: var(--color-image-frame);
+  --waline-warning-color: var(--color-tile-orange);
+  --waline-avatar-radius: var(--radius-md);
+}
