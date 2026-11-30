@@ -1,6 +1,9 @@
 import rehypeExpressiveCode from "rehype-expressive-code"
+import { visit } from "rehype-expressive-code/hast"
+import type { Root as HtmlRoot } from "rehype-expressive-code/hast"
 import rehypeRaw from "rehype-raw"
 import rehypeSanitize from "rehype-sanitize"
+import { defaultSchema } from "rehype-sanitize"
 import rehypeStringify from "rehype-stringify"
 import remarkParse from "remark-parse"
 import rehypeCallouts from "rehype-callouts"
@@ -62,13 +65,38 @@ export default async function markdownToHtml(markdown: string) {
   const tocResult = toc(root as Root, { tight: true })
   const tocItems: TocItem[] = extractTocItems(tocResult.map as List)
 
+  // Rehype raw parsing rebuilds nodes and drops their Markdown-only metadata.
+  const fenceMeta = new Map<number, string>()
+  visit(root as Root, "code", (node) => {
+    const offset = node.position?.start.offset
+    if (offset !== undefined && node.meta) fenceMeta.set(offset, node.meta)
+  })
+
   // Convert to HTML through full pipeline
   const result = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
-    .use(rehypeSanitize, { clobberPrefix: "" })
+    .use(rehypeSanitize, {
+      ...defaultSchema,
+      tagNames: [...(defaultSchema.tagNames ?? []), "u"],
+      clobberPrefix: ""
+    })
+    .use(() => (tree: HtmlRoot) => {
+      if (fenceMeta.size === 0) return
+      visit(tree, "element", (node, _index, parent) => {
+        if (
+          node.tagName !== "code" ||
+          parent?.type !== "element" ||
+          parent.tagName !== "pre"
+        )
+          return
+        const offset = node.position?.start.offset
+        const meta = offset === undefined ? undefined : fenceMeta.get(offset)
+        if (meta !== undefined) node.data = { ...node.data, meta }
+      })
+    })
     .use(rehypeCallouts)
     .use(rehypeExpressiveCode, { themes: ["houston"] })
     .use(rehypeSlug)

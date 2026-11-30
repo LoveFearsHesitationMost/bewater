@@ -13,6 +13,18 @@
   margin: 1.5rem 0;
 }
 
+.markdown :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.markdown li > :is(ul, ol) {
+  margin-block: 0.25rem;
+}
+
+.markdown li > ul {
+  list-style-type: circle;
+}
+
 .markdown ol {
   list-style: decimal;
 }
@@ -110,6 +122,12 @@
   padding: 0.25rem 0.5rem;
   border-radius: 2px;
   color: var(--color-mint);
+}
+
+.markdown u {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .markdown pre code {
