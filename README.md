@@ -1,6 +1,23 @@
-# 博客模板
+# BeWater
 
 一个使用 Next.js 的静态博客。以 `_content/settings.yml` 管理站点名、两组品牌字符下标、SEO、栏目、导航、特殊页和首页设置；相册清单使用 YAML；文章和特殊页使用 Markdown。文件系统是唯一内容管理方式。编辑 YAML、Markdown 或本地媒体后重新构建。
+
+## 主题截图
+
+深色与浅色两套配色，覆盖首页、文章、相册和归档。
+
+<p align="center">
+  <img src="docs/screenshots/home-dark.png" width="49%" alt="首页（深色）">
+  <img src="docs/screenshots/home-light.png" width="49%" alt="首页（浅色）">
+</p>
+<p align="center">
+  <img src="docs/screenshots/posts-light.png" width="49%" alt="文章列表（浅色）">
+  <img src="docs/screenshots/post-dark.png" width="49%" alt="文章详情（深色）">
+</p>
+<p align="center">
+  <img src="docs/screenshots/gallery-detail-light.png" width="49%" alt="相册详情（浅色）">
+  <img src="docs/screenshots/archive-dark.png" width="49%" alt="归档（深色）">
+</p>
 
 ## 启动和部署
 
